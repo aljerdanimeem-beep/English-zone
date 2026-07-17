@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة اللغة الإنجليزية - الصف الثاني عشر</title>
+    <style>
+        /* CSS الأنماط الأساسية والتجاوب */
+        :root {
+            --primary-color: #2b5876;
+            --secondary-color: #4e4376;
+            --accent-color: #ff6b6b;
+            --bg-light: #f5f7fa;
+            --text-dark: #333;
+            --white: #fff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* الهيدر والقائمة */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 20px 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: var(--white);
+            color: var(--primary-color);
+        }
+
+        /* البانر الترحيبي */
+        .hero {
+            background: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 10px auto;
+            color: #666;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* التبويبات والصفحات */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* كروت المهارات */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .skill-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .skill-body {
+            padding: 20px;
+        }
+
+        .skill-body h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .btn-action {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 15px;
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-action:hover {
+            background: var(--secondary-color);
+        }
+
+        /* التدريبات التفاعلية المدمجة */
+        .exercise-box {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .quiz-option {
+            display: block;
+            background: var(--bg-light);
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-color);
+            background: #f0f4f8;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .correct { color: #2ecc71; }
+        .wrong { color: #e74c3c; }
+
+        /* منطقة الأنشطة الخارجية المستقبلية */
+        .external-activities-section {
+            background: #eef2f7;
+            border: 2px dashed var(--primary-color);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* التذييل */
+        footer {
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            padding: 20px 10px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* توافق الشاشات الصغيرة (الهواتف) */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            nav button {
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+            .hero {
+                padding: 20px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر وأدوات التنقل السريع -->
+    <header>
+        <h1>English Portal - Grade 12</h1>
+        <nav>
+            <button onclick="switchTab('main')" class="active" id="btn-main">الرئيسية</button>
+            <button onclick="switchTab('skills')" id="btn-skills">المهارات الأساسية</button>
+            <button onclick="switchTab('quiz')" id="id-btn-quiz">اختبر نفسك</button>
+            <button onclick="switchTab('external')" id="btn-external">الأنشطة الإضافية</button>
+        </nav>
+    </header>
+
+    <!-- البانر الترحيبي -->
+    <section class="hero">
+        <h2>أهلاً بكم في المنصة الشاملة لطلاب الثاني عشر</h2>
+        <p>هذه المنصة مخصصة لمساعدتك في إتقان مهارات اللغة الإنجليزية للامتحان النهائي والقبول الجامعي.</p>
+    </section>
+
+    <main class="container">
+
+        <!-- تبويب 1: الرئيسية -->
+        <div id="main" class="tab-content active">
+            <h2 style="margin-bottom: 20px; color: var(--primary-color);">خارطة الطريق لشهادة دبلوم التعليم العام</h2>
+            <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                <p style="margin-bottom: 15px;">يركز منهج الصف الثاني عشر على تجهيز الطلاب لغرضين رئيسيين: <strong>الامتحان النهائي الوطني</strong> و<strong>مهارات الحياة الجامعية والمهنية</strong> ككتابة السيرة الذاتية ورسائل التقدم للوظائف.</p>
+                <ul style="margin-right: 20px; margin-bottom: 15px;">
+                    <li>مهارات القراءة السريعة والتحليلية للفهم العام والتفصيلي.</li>
+                    <li>كتابة المقالات التفسيرية (Expository Essays) والرسائل الرسمية.</li>
+                    <li>إتقان قواعد مبني للمجهول (Passive Voice) والمضارع والماضي التام.</li>
+                </ul>
+                <button onclick="switchTab('skills')" class="btn-action">ابدأ في استكشاف المهارات</button>
+            </div>
+        </div>
+
+        <!-- تبويب 2: المهارات الأساسية -->
+        <div id="skills" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: var(--primary-color);">المهارات اللغوية المطلوبة لعام 2026</h2>
+            <div class="skills-grid">
+                
+                <!-- كارت 1: القراءة -->
+                <div class="skill-card">
+                    <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=500&q=80" alt="Reading Skill">
+                    <div class="skill-body">
+                        <h3>Reading & Comprehension</h3>
+                        <p>تنمية استراتيجيات القراءة للتعامل مع النصوص الإخبارية والأكاديمية وحل أسئلة الفهم بذكاء.</p>
+                        <button onclick="switchTab('quiz')" class="btn-action">تدريب على القراءة</button>
+                    </div>
+                </div>
+
+                <!-- كارت 2: الكتابة -->
+                <div class="skill-card">
+                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=500&q=80" alt="Writing Skill">
+                    <div class="skill-body">
+                        <h3>Creative & Formal Writing</h3>
+                        <p>تعلم كيفية تنظيم الأفكار في فقرات متماسكة وكتابة السيرة الذاتية (Resume) والرسائل الإقناعية الرسمية.</p>
+                        <button onclick="alert('قسم المذكرات والملاحظات الإرشادية متاح قريباً')" class="btn-action">عرض النماذج</button>
+                    </div>
+                </div>
+
+                <!-- كارت 3: الاستماع والتحدث -->
+                <div class="skill-card">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=500&q=80" alt="Listening & Speaking">
+                    <div class="skill-body">
+                        <h3>Listening & Speaking</h3>
+                        <p>استراتيجيات التعامل مع الاختبارات الصوتية، ومفاتيح تقديم عروض تقديمية (Presentations) خالية من الأخطاء.</p>
+                        <button onclick="alert('المقاطع الصوتية التفاعلية مضافة قريباً')" class="btn-action">استمع الآن</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- تبويب 3: اختبار مدمج تفاعلي -->
+        <div id="quiz" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: var(--primary-color);">التدريبات والتقويم الذاتي</h2>
+            
+            <div class="exercise-box">
+                <span style="background: var(--accent-color); color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">سؤال القواعد (Grammar)</span>
+                <h3 style="margin: 15px 0;">Q1: Choose the correct sentence to complete: "By the time the teacher arrived, the students ______ their essays."</h3>
+                
+                <div class="quiz-option" onclick="checkAnswer(false, this)">A) have finished</div>
+                <div class="quiz-option" onclick="checkAnswer(true, this)">B) had finished</div>
+                <div class="quiz-option" onclick="checkAnswer(false, this)">C) are finishing</div>
+                <div class="quiz-option" onclick="checkAnswer(false, this)">D) will finish</div>
+
+                <div id="quiz-feedback" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- تبويب 4: الأنشطة الإضافية (منطقة المطور الخاص بك للـ HTML/CSS/JS الخارجي) -->
+        <div id="external" class="tab-content">
+            <h2 style="margin-bottom: 20px; color: var(--primary-color);">منصة الأنشطة الخارجية التفاعلية</h2>
+            <div class="external-activities-section">
+                <h3>مرحباً بك يا أستاذي! 🚀</h3>
+                <p style="margin: 15px 0; color: #555;">هذه المساحة مجهزة ومؤمنة لك لإدراج الأكواد البرمجية التفاعلية أو الأنشطة الخارجية (مثل ألعاب Wordwall، أو اختبارات Google Forms، أو نماذج H5P التفاعلية) عبر كود HTML أو CSS أو JS بكل سهولة.</p>
+                
+                <!-- مكان مخصص لإدراج الكود المستقبلي -->
+                <div id="custom-teacher-space" style="margin-top: 20px; padding: 15px; background: #fff; border-radius: 8px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);">
+                    <p style="color: #999; font-style: italic;">[ قم بلصق كود الـ HTML التفاعلي أو الـ iframe الخاص بك هنا داخل وسم الـ div هذا ]</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 - منصة التعليم لطلاب الصف الثاني عشر</p>
+    </footer>
+
+    <script>
+        // JavaScript لإدارة التنقل والوظائف التفاعلية
+        function switchTab(tabId) {
+            // إخفاء جميع الصفحات
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // إلغاء تفعيل الأزرار
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(button => button.classList.remove('active'));
+
+            // إظهار الصفحة النشطة وتفعيل زرها
+            document.getElementById(tabId).classList.add('active');
+            
+            // تحديد الزر الصحيح لتفعيله
+            if(tabId === 'main') document.getElementById('btn-main').classList.add('active');
+            if(tabId === 'skills') document.getElementById('btn-skills').classList.add('active');
+            if(tabId === 'quiz') document.getElementById('id-btn-quiz').classList.add('active');
+            if(tabId === 'external') document.getElementById('btn-external').classList.add('active');
+        }
+
+        // دالة فحص الإجابة في الاختبار المدمج
+        function checkAnswer(isCorrect, element) {
+            const feedback = document.getElementById('quiz-feedback');
+            
+            // إعادة تصفير ألوان الاختيارات
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.borderColor = '#e0e0e0');
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                element.style.borderColor = '#2ecc71';
+                feedback.innerHTML = "إجابة صحيحة! تم استخدام زمن الماضي التام (Had + V3) لوصف حدث اكتمل قبل حدث آخر في الماضي.";
+                feedback.className = "feedback correct";
+            } else {
+                element.style.borderColor = '#e74c3c';
+                feedback.innerHTML = "إجابة خاطئة. حاول مرة أخرى تذكر قاعدة الماضي التام (Past Perfect).";
+                feedback.className = "feedback wrong";
+            }
+        }
+    </script>
+</body>
+</html>
